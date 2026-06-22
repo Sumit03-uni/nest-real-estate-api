@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PropertyStatus {
+  ACTIVE
+  SOLD
+  INACTIVE
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Property {
+  id          Int            @id @default(autoincrement())
+  title       String
+  address     String
+  city        String
+  province    String?        @default("BC")
+  postalCode  String?
+  price       Int
+  bedrooms    Int?
+  bathrooms   Float?
+  livingArea  Int?
+  lotSize     Int?
+  latitude    Float?
+  longitude   Float?
+  status      PropertyStatus @default(ACTIVE)
+  imageUrl    String?
+  description String?
+  soldDate    DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([city])
+  @@index([price])
+  @@index([latitude, longitude])
+  @@index([status])
+}
